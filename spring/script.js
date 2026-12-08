@@ -1,0 +1,73 @@
+'use strict';
+const airResist = 0.47;//空気抵抗係数
+let mass = 1;//質量
+const springConst = 49;//ばね定数
+const gravity = 9.8;//重力加速度
+const dt = 0.001;//微小時間
+let Y0 = 1.5;//初期位置
+let Y = Y0;
+let V = 0;
+let tPrev = 0;//計算済み時刻
+
+function motion(t) {
+  const fastT = t * 10;
+  return (0.2 + Math.exp(-0.024 * fastT)*((Y-0.2)*Math.cos(0.714*fastT) + 0.0336*(0.2-Y)*Math.sin(0.714*fastT)))*120;
+}
+function yposition(t) {
+  if (t < tPrev) { Y = Y0; V = 0; tPrev = 0; }
+  for (; tPrev < t; tPrev += dt) {
+    const a = gravity - (airResist/mass) * V - (springConst/mass) * Y;
+    V += a*dt;
+    Y += V*dt;
+  }
+  return Y;
+}
+
+const c = document.getElementById('c'), g = c.getContext('2d');
+let t = 0, run = false, last = performance.now();
+const fixed = 20;//ばね固定位置(px)
+let tmpY = 0;
+
+function draw(now) {
+  if (run) t += (now - last) / 1000;
+  last = now;
+  //tmpY = motion(t);
+  tmpY = yposition(t)*120;
+  
+  g.fillStyle = '#fff';
+  g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = '#000';
+  g.beginPath();
+  g.arc(c.width / 2, c.height / 2 + tmpY, 10, 0, Math.PI * 2);
+  g.fill();
+
+  let midpoint = (c.height / 2 + tmpY - fixed) / 5;
+  for (let i = 0; i < 5; i++) {
+    g.beginPath();
+    g.arc(c.width / 2, fixed + midpoint * i, 5, 0, Math.PI * 2);
+    g.fill();
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+const yinput = document.getElementById("yInput");
+const yinputbtn = document.getElementById("yInputbtn");
+const massinput = document.getElementById("massInput");
+const massinputbtn = document.getElementById("massInputbtn");
+yinput.value = Y0;
+massinput.value = mass;
+yinputbtn.addEventListener("click", () => {
+  if(Number.isFinite(Number(yinput.value))) {
+    Y0 = Number(yinput.value);
+    t = 0;
+    run = true;
+  }
+});
+massinputbtn.addEventListener("click", () => {
+  if(Number.isFinite(Number(massinput.value))) {
+    mass = Number(massinput.value);
+    t = 0;
+    run = true;
+  }
+})
