@@ -1,0 +1,13 @@
+@charset "utf-8";
+
+body { 
+  font-family: sans-serif;
+  text-align: center;
+  margin: 24px;
+}
+canvas {
+  display: block;
+  margin: 16px auto;
+  border: 1px solid #ccc;
+  max-width: 100%;
+}
