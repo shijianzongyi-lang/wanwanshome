@@ -1,6 +1,6 @@
 'use strict';
 const airResist = 0.47;//空気抵抗係数
-let mass = 1;//質量
+let mass = 2;//質量
 const springConst = 49;//ばね定数
 const gravity = 9.8;//重力加速度
 const dt = 0.0001;//微小時間
