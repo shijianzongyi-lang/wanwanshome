@@ -1,10 +1,10 @@
 'use strict';
 const airResist = 0.47;//空気抵抗係数
-let mass = 2;//質量
+let mass = 0.2;//質量
 const springConst = 49;//ばね定数
 const gravity = 9.8;//重力加速度
 const dt = 0.0001;//微小時間
-const l0 = 0.3//ばねの自然な長さ
+const l0 = 0.1//ばねの自然な長さ
 let Y0 = 1.5;//Y初期位置
 let X0 = 0;//X初期位置
 let Y = Y0;
@@ -89,10 +89,12 @@ yinputbtn.addEventListener("click", () => {//初期位置を変えて最初か�
   }
 });
 massinputbtn.addEventListener("click", () => {//質量を変えて最初からスタート
-  if(Number.isFinite(Number(massinput.value))) {
+  if(Number.isFinite(Number(massinput.value)) && Number(massinput.value) > 0) {
     mass = Number(massinput.value);
     t = 0;
     run = true;
+  } else {
+    alert("質量には正の数を半角で入力してください");
   }
 });
 
