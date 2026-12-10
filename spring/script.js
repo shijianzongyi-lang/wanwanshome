@@ -9,10 +9,12 @@ let Y = Y0;
 let V = 0;
 let tPrev = 0;//計算済み時刻
 
+//微分方程式を解いた結果
 function motion(t) {
   const fastT = t * 10;
   return (0.2 + Math.exp(-0.024 * fastT)*((Y-0.2)*Math.cos(0.714*fastT) + 0.0336*(0.2-Y)*Math.sin(0.714*fastT)))*120;
 }
+//ｙ方向のみの微分方程式
 function yposition(t) {
   if (t < tPrev) { Y = Y0; V = 0; tPrev = 0; }
   for (; tPrev < t; tPrev += dt) {
@@ -51,23 +53,53 @@ function draw(now) {
 }
 requestAnimationFrame(draw);
 
+//初期値を入力して反映
 const yinput = document.getElementById("yInput");
 const yinputbtn = document.getElementById("yInputbtn");
 const massinput = document.getElementById("massInput");
 const massinputbtn = document.getElementById("massInputbtn");
 yinput.value = Y0;
 massinput.value = mass;
-yinputbtn.addEventListener("click", () => {
+yinputbtn.addEventListener("click", () => {//初期位置を変えて最初からスタート
   if(Number.isFinite(Number(yinput.value))) {
     Y0 = Number(yinput.value);
     t = 0;
     run = true;
   }
 });
-massinputbtn.addEventListener("click", () => {
+massinputbtn.addEventListener("click", () => {//質量を変えて最初からスタート
   if(Number.isFinite(Number(massinput.value))) {
     mass = Number(massinput.value);
     t = 0;
     run = true;
   }
+});
+
+
+//初期位置をタッチ操作で
+function getCanvasPos(e) {
+  const rect = c.getBoundingClientRect();
+  const touch = e.touches[0] || e.changedTouches[0];
+  const scaleX = c.width / rect.width;
+  const scaleY = c.height / rect.width;
+
+  return {
+    x: (touch.clientX - rect.left) * scaleX, 
+    y: (touch.clientY - rect.top) * scaleY
+  };
+}
+c.addEventListener("touchstart", (event) => {
+  run = false;
+  Y = (getCanvasPos(event).y - c.height / 2) / 120;
+  t = 0;
+  event.preventDefault();
+});
+c.addEventListener("touchmove", (event) => {
+  Y = (getCanvasPos(event).y - c.height / 2) / 120;
+  event.preventDefault();
+});
+c.addEventListener("touchend", (event) => {
+  run = true;
+  t = 0;
+  event.preventDefault();
 })
