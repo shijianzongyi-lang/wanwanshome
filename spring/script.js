@@ -1,7 +1,7 @@
 'use strict';
-const airResist = 0.47;//空気抵抗係数
+let airResist = 0.47;//空気抵抗係数
 let mass = 0.2;//質量
-const springConst = 49;//ばね定数
+let springConst = 49;//ばね定数49
 const gravity = 9.8;//重力加速度
 const dt = 0.0001;//微小時間
 const l0 = 0.1//ばねの自然な長さ
@@ -75,28 +75,39 @@ function draw(now) {
 requestAnimationFrame(draw);
 
 //初期値を入力して反映
-const yinput = document.getElementById("yInput");
-const yinputbtn = document.getElementById("yInputbtn");
-const massinput = document.getElementById("massInput");
-const massinputbtn = document.getElementById("massInputbtn");
-yinput.value = Y0;
-massinput.value = mass;
-yinputbtn.addEventListener("click", () => {//初期位置を変えて最初からスタート
-  if(Number.isFinite(Number(yinput.value))) {
-    Y0 = Number(yinput.value);
-    t = 0;
-    run = true;
-  }
+
+const massSlider = document.getElementById("massSlider");
+const massSliderValue = document.getElementById("massValue");
+const sprConstSlider = document.getElementById("sprConstSlider");
+const sprConstSliderValue = document.getElementById("sprConstValue");
+const resistSlider = document.getElementById("resistSlider");
+const resistSliderValue = document.getElementById("resistValue");
+massSliderValue.textContent = mass;
+sprConstSliderValue.textContent = springConst;
+resistSliderValue.textContent = airResist;
+massSlider.addEventListener("input", () => {
+  let tmpmass = massSlider.value;
+  mass = tmpmass / 100;
+  if ((tmpmass / 10) % 10 == 0) { massSliderValue.textContent = `${mass}.0`;
+  } else { massSliderValue.textContent = mass; }//整数の時.0を挿入
+  t = 0;
+  run = true;
 });
-massinputbtn.addEventListener("click", () => {//質量を変えて最初からスタート
-  if(Number.isFinite(Number(massinput.value)) && Number(massinput.value) > 0) {
-    mass = Number(massinput.value);
-    t = 0;
-    run = true;
-  } else {
-    alert("質量には正の数を半角で入力してください");
-  }
+sprConstSlider.addEventListener("input", () => {
+  let tmpsprConst = sprConstSlider.value;
+  springConst = tmpsprConst;
+  sprConstSliderValue.textContent = tmpsprConst;
+  t = 0;
+  run = true;
 });
+resistSlider.addEventListener("input", () => {
+  let tmpresist = resistSlider.value / 100;
+  airResist = tmpresist;
+  resistSliderValue.textContent = tmpresist;
+  t = 0;
+  run = true;
+});
+
 
 
 //初期位置をタッチ操作で
