@@ -14,8 +14,15 @@
     <button onclick="t = 0; run = true">最初からスタート</button>
   </div>
   <canvas id="c" width="400" height="400"></canvas>
-  <div>初期位置(y)<input type="text" id="yInput"><button id="yInputbtn">変更</button></div>
-  <div>質量<input type="text" id="massInput">[kg] <button id="massInputbtn">変更</button></div>
+  <div class="sliders">
+    <label>質量<input type="range" min="10" max="1000" step="10" value="20" id="massSlider"><span id="massValue">---</span>[kg]</label>
+  </div>
+  <div class="sliders">
+    <label>ばね定数<input type="range" min="1" max="100" value="49" id="sprConstSlider"><span id="sprConstValue">---</span>[N/m]</label>
+  </div>
+  <div class="sliders">
+    <label>空気抵抗<input type="range" min="1" max="100" value="47" id="resistSlider"><span id="resistValue">---</span>[N・s/m]</label>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
