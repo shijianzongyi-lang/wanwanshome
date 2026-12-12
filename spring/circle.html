@@ -15,13 +15,25 @@
   </div>
   <canvas id="c" width="400" height="400"></canvas>
   <div class="sliders">
-    <label>質量<input type="range" min="10" max="1000" step="10" value="20" id="massSlider"><span id="massValue">---</span>[kg]</label>
+    <div class="top-row">
+      <span class="row-name">質量</span>
+      <span id="massValue" class="row-value">---</span>
+    </div>
+    <label><input type="range" min="10" max="1000" step="10" value="20" id="massSlider"></label>
   </div>
   <div class="sliders">
-    <label>ばね定数<input type="range" min="1" max="100" value="49" id="sprConstSlider"><span id="sprConstValue">---</span>[N/m]</label>
+    <div class="top-row">
+      <span class="row-name">ばね定数</span>
+      <span id="sprConstValue" class="row-value">---</span>
+    </div>
+    <label><input type="range" min="1" max="100" value="49" id="sprConstSlider"></label>
   </div>
   <div class="sliders">
-    <label>空気抵抗<input type="range" min="1" max="100" value="47" id="resistSlider"><span id="resistValue">---</span>[N・s/m]</label>
+    <div class="top-row">
+      <span class="row-name">空気抵抗</span>
+      <span id="resistValue" class="row-value">---</span>
+    </div>
+    <label><input type="range" min="1" max="100" value="47" id="resistSlider"></label>
   </div>
   <script src="script.js"></script>
 </body>
