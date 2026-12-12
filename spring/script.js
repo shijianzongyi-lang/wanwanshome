@@ -74,36 +74,36 @@ function draw(now) {
 }
 requestAnimationFrame(draw);
 
-//初期値を入力して反映
 
+//初期値を入力して反映
 const massSlider = document.getElementById("massSlider");
 const massSliderValue = document.getElementById("massValue");
 const sprConstSlider = document.getElementById("sprConstSlider");
 const sprConstSliderValue = document.getElementById("sprConstValue");
 const resistSlider = document.getElementById("resistSlider");
 const resistSliderValue = document.getElementById("resistValue");
-massSliderValue.textContent = mass;
-sprConstSliderValue.textContent = springConst;
-resistSliderValue.textContent = airResist;
+massSliderValue.textContent = `${mass}[kg]`;
+sprConstSliderValue.textContent = `${springConst}[N/m]`;
+resistSliderValue.textContent = `${airResist}[N・s/m]`;
 massSlider.addEventListener("input", () => {
   let tmpmass = massSlider.value;
   mass = tmpmass / 100;
-  if ((tmpmass / 10) % 10 == 0) { massSliderValue.textContent = `${mass}.0`;
-  } else { massSliderValue.textContent = mass; }//整数の時.0を挿入
+  if ((tmpmass / 10) % 10 == 0) { massSliderValue.textContent = `${mass}.0[kg]`;
+  } else { massSliderValue.textContent = `${mass}[kg]`; }//整数の時.0を挿入
   t = 0;
   run = true;
 });
 sprConstSlider.addEventListener("input", () => {
   let tmpsprConst = sprConstSlider.value;
   springConst = tmpsprConst;
-  sprConstSliderValue.textContent = tmpsprConst;
+  sprConstSliderValue.textContent = `${tmpsprConst}[N/m]`;
   t = 0;
   run = true;
 });
 resistSlider.addEventListener("input", () => {
   let tmpresist = resistSlider.value / 100;
   airResist = tmpresist;
-  resistSliderValue.textContent = tmpresist;
+  resistSliderValue.textContent = `${tmpresist}[N・s/m]`;
   t = 0;
   run = true;
 });
